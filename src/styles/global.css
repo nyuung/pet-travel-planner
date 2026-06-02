@@ -1,0 +1,372 @@
+/* Modern & Premium Design System for 놀러가개 */
+
+:root {
+  /* Color Palette (Harmonious Warm Pet-friendly Colors) */
+  --bg-base: #fcfaf7;
+  --bg-surface: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.75);
+  --bg-glass-dark: rgba(45, 55, 72, 0.85);
+  
+  --primary: #e07a5f;       /* Terracotta Warm Orange */
+  --primary-hover: #cb6b51;
+  --primary-light: #f7ebe7;
+  
+  --secondary: #81b29a;     /* Sage Green */
+  --secondary-hover: #6ea188;
+  --secondary-light: #ecf4f0;
+  
+  --accent: #f2cc8f;        /* Pastel Yellow */
+  --accent-dark: #dfb87b;
+  
+  --text-main: #2d3748;     /* Deep Charcoal */
+  --text-muted: #718096;    /* Warm Muted Gray */
+  --text-white: #ffffff;
+  
+  --border: #f0eae1;
+  --border-focus: #e07a5f;
+  
+  /* Shadow Definitions */
+  --shadow-sm: 0 2px 8px rgba(224, 122, 95, 0.06);
+  --shadow-md: 0 8px 24px rgba(45, 55, 72, 0.08);
+  --shadow-lg: 0 16px 36px rgba(45, 55, 72, 0.12);
+  --shadow-glass: 0 8px 32px 0 rgba(224, 122, 95, 0.08);
+  
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  
+  /* Font Families */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: 'Outfit', sans-serif; /* Great for numbers and coordinates */
+}
+
+/* Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(224, 122, 95, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(224, 122, 95, 0.25);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Core Layout styles */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Page Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes pulse-subtle {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Interactive elements */
+.interactive {
+  transition: var(--transition-fast);
+}
+
+.interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.interactive:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Mobile Responsive Rules (모바일 기기 및 태블릿 보정)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  /* 0. 모바일 입력 창 자동 줌 방지 (iOS 대응) */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* 1. 앱 컨테이너 세로 컬럼 스왑 및 높이 고정 (100dvh 지원) */
+  .app-container {
+    flex-direction: column !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    width: 100vw !important;
+    overflow: hidden !important;
+  }
+
+  /* 2. SetupPage 모바일 여백 튜닝 (100% 한 화면에 딱 맞게 강제 클램핑) */
+  .setup-container {
+    padding: 12px !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .setup-card {
+    padding: 16px 14px !important;
+    gap: 12px !important;
+    max-height: 96vh !important;
+    overflow-y: auto !important;
+    border-radius: var(--radius-md) !important;
+  }
+  .setup-card h1 {
+    font-size: 20px !important;
+    margin-bottom: 2px !important;
+  }
+  .setup-card h2 {
+    font-size: 14px !important;
+    margin-top: 4px !important;
+  }
+  .setup-logo {
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 auto 8px auto !important;
+  }
+  .setup-logo-icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .setup-description {
+    font-size: 10px !important;
+    margin-top: 2px !important;
+  }
+  .setup-form {
+    gap: 12px !important;
+  }
+  .setup-form label {
+    font-size: 10px !important;
+    gap: 4px !important;
+  }
+  .setup-form input {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+  .setup-submit-btn {
+    padding: 12px !important;
+    font-size: 13px !important;
+  }
+  .setup-landmark-chip {
+    padding: 3px 8px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* 3. PlanPage 레이아웃 반응형 보정 - 🌟 지도가 화면 전체를 깊게 채우고, 드래그가 100% 작동하도록 pointer-events 보장 */
+  .main-map-area {
+    height: 100vh !important;
+    height: 100dvh !important; /* 지도가 화면 전체를 뒤덮음 */
+    width: 100vw !important;
+    position: relative !important;
+    flex: none !important;
+  }
+
+  .map-wrapper {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100% !important; /* 부모인 main-map-area를 꽉 채움 */
+    z-index: 10 !important;
+    pointer-events: auto !important; /* 지도 드래그 100% 허용 */
+    touch-action: auto !important;
+  }
+
+  /* 🌟 초고품격 터치 토글 바텀 시트(Bottom Sheet)로 사이드바 전면 개조 */
+  .itinerary-sidebar {
+    width: 100vw !important;
+    height: 78vh !important; /* 터치 시 확대 슬라이더 라인까지 높이 솟아오름 */
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 150 !important; /* 지도가 가리지 않고 위로 덮도록 높은 Z-Index 제공 */
+    border-left: none !important;
+    border-top: 2px solid var(--primary) !important;
+    border-top-left-radius: var(--radius-lg) !important;
+    border-top-right-radius: var(--radius-lg) !important;
+    background: #fff !important;
+    flex: none !important;
+    
+    /* 🌟 기본 접힌 상태 transition 및 그림자 */
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 -8px 32px rgba(45, 55, 72, 0.15) !important;
+    
+    /* 🌟 거대한 78vh 상자 영역이 지도를 덮어 클릭/드래그를 가로채지 않도록 포인터 이벤트를 일단 투과시킵니다. */
+    pointer-events: none !important;
+  }
+
+  /* 🌟 비최적화 모드(장소 선택/검색): 검색창까지 다 보이도록 145px 노출 */
+  .itinerary-sidebar.search-sidebar {
+    transform: translateY(calc(78vh - 145px)) !important;
+  }
+
+  /* 🌟 최적화 모드(추천 일정표): 지도가 많이 보이도록 90px만 노출 */
+  .itinerary-sidebar.optimized-sidebar {
+    transform: translateY(calc(78vh - 90px)) !important;
+  }
+
+  /* 🌟 검색창 포커스 시: 바텀시트를 화면 밖으로 완전히 슬라이딩 다운 */
+  .itinerary-sidebar.searching {
+    transform: translateY(78vh) !important;
+  }
+
+  /* 🌟 토글이 활성화되어 확장(Expanded)된 상태: 쑥 위로 솟아오름 & 스크롤/터치 상호작용 복원 */
+  .itinerary-sidebar.expanded {
+    transform: translateY(0) !important;
+    pointer-events: auto !important;
+  }
+  
+  /* 사이드바 내부의 직계 자식 div(내용물)들은 터치를 안전하게 수용합니다. */
+  .itinerary-sidebar > div {
+    pointer-events: auto !important;
+  }
+
+  /* 모바일 전용 바텀시트 터치/클릭 손잡이 바 강제 활성화 */
+  .mobile-swipe-handle {
+    display: flex !important;
+    height: 36px !important;
+    background: var(--bg-base) !important;
+    border-top-left-radius: var(--radius-lg) !important;
+    border-top-right-radius: var(--radius-lg) !important;
+  }
+  .mobile-swipe-handle div {
+    background: var(--primary) !important;
+    width: 50px !important;
+    height: 5px !important;
+    border-radius: var(--radius-full) !important;
+    opacity: 0.75 !important;
+  }
+
+  /* 4. PlanPage 상단 배너 Spacing 및 가림 해결 (수평 한 줄 배치 및 스티커 제거) */
+  .plan-header-banner {
+    top: 6px !important;
+    left: 6px !important;
+    right: 46px !important; /* 확대 슬라이더 간섭 방지 Spacing */
+    padding: 6px 12px !important;
+    gap: 6px !important;
+    flex-direction: row !important; /* 모바일에서도 깔끔하게 한 줄 수평 배치 */
+    align-items: center !important;
+    justify-content: space-between !important;
+    border-radius: var(--radius-sm) !important;
+    z-index: 100 !important;
+  }
+  .plan-header-banner button {
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+  }
+  .plan-header-banner div {
+    width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+  
+  /* 빨간색 API 로딩 스티커 배지 모바일에서 완전 제거 */
+  .plan-api-badge {
+    display: none !important;
+  }
+
+  /* 5. 하단 카테고리 슬라이더 카드 크기 튜닝 (지도를 가리지 않게 콤팩트화 및 터치 투과 포인터 보존) */
+  .place-carousel-container {
+    left: 4px !important;
+    right: 4px !important;
+    gap: 4px !important;
+    z-index: 90 !important;
+    pointer-events: none !important;
+  }
+  .place-card-item {
+    flex: 0 0 185px !important; /* 버튼 가로 한 줄 출력을 위해 너비를 185px로 튜닝 */
+    padding: 10px 12px !important;
+    min-height: 105px !important;
+    gap: 4px !important;
+    pointer-events: auto !important;
+  }
+  .place-card-item h3 {
+    font-size: 11px !important;
+    margin-bottom: 2px !important;
+  }
+  .place-card-item p {
+    font-size: 9px !important;
+  }
+  .place-card-item span {
+    font-size: 9px !important;
+  }
+  .place-card-item button {
+    padding: 4px 10px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important; /* 텍스트 세로 쪼개짐 강제 방지 */
+  }
+}
